@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1a" />
+  <meta name="description" content="Zectaysmile AI Video Studio — สร้างและจัดการวิดีโอโปรโมต Web3 ด้วย AI" />
+  <title>Zectaysmile AI Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./src/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Zectaysmile home">
+        <span class="brand-mark">Z</span>
+        <span><strong>ZECTAYSMILE</strong><small>AI CREATIVE STUDIO</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="เมนูหลัก">
+        <a class="nav-item active" href="#overview"><span>◫</span> ภาพรวม</a>
+        <a class="nav-item" href="#projects"><span>▣</span> โปรเจกต์วิดีโอ</a>
+        <a class="nav-item" href="#script"><span>✧</span> AI Script Studio</a>
+        <a class="nav-item" href="#brand-kit"><span>◇</span> Brand Kit</a>
+      </nav>
+      <div class="workspace-label tools-label">WORKFLOW</div>
+      <nav class="nav-list">
+        <a class="nav-item" href="#approvals"><span>◷</span> รายการรออนุมัติ <i class="nav-count">2</i></a>
+        <a class="nav-item" href="#history"><span>↺</span> ประวัติการทำงาน</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card">
+          <div class="plan-icon">✦</div>
+          <strong>Studio Preview</strong>
+          <p>โหมดทดลองหน้าจอ · ไม่ใช้เครดิตจริง</p>
+          <span class="plan-status"><i></i> PREVIEW MODE</span>
+        </div>
+        <div class="profile">
+          <div class="avatar">ZS</div>
+          <div><strong>Zectaysmile</strong><small>Workspace Owner</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="เปิดเมนู">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong>Video Studio</strong></div>
+        <div class="top-actions">
+          <span class="preview-pill"><i></i> PREVIEW ONLY</span>
+          <button class="icon-button" aria-label="การแจ้งเตือน">♧</button>
+          <div class="top-avatar">ZS</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">AI-POWERED CREATIVE WORKSPACE</p>
+          <h1>สร้างวิดีโอที่ทำให้แบรนด์<br /><span>เคลื่อนไหวไปข้างหน้า</span></h1>
+          <p class="welcome-copy">เปลี่ยนไอเดีย Web3 ให้เป็นวิดีโอโปรโมต ด้วย AI ในที่เดียว</p>
+        </div>
+        <div class="welcome-orb" aria-hidden="true"><div class="orb-ring"></div><div class="orb-core">Z</div><span class="orb-dot dot-one"></span><span class="orb-dot dot-two"></span></div>
+      </section>
+
+      <section class="stats-grid" aria-label="สถิติภาพรวม">
+        <article class="stat-card"><div class="stat-top"><span>โปรเจกต์ทั้งหมด</span><span class="stat-icon violet">▣</span></div><strong>08</strong><small><b>+2</b> จากเดือนก่อน</small></article>
+        <article class="stat-card"><div class="stat-top"><span>วิดีโอฉบับร่าง</span><span class="stat-icon blue">◉</span></div><strong>12</strong><small>พร้อมตรวจสอบ <b>3 รายการ</b></small></article>
+        <article class="stat-card"><div class="stat-top"><span>รอการอนุมัติ</span><span class="stat-icon amber">◷</span></div><strong>02</strong><small>ต้องตรวจสอบก่อนดำเนินการ</small></article>
+        <article class="stat-card"><div class="stat-top"><span>เครดิตที่ใช้จริง</span><span class="stat-icon green">◇</span></div><strong>0 <em>เครดิต</em></strong><small><b class="safe-text">Preview Mode</b> ไม่ตัดเครดิต</small></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel create-panel" id="script">
+          <div class="panel-heading"><div><p class="eyebrow">START CREATING</p><h2>เริ่มต้นโปรเจกต์ใหม่</h2></div><span class="sparkle">✧</span></div>
+          <p class="muted">เลือกวิธีเริ่มต้น แล้วให้ AI ช่วยเตรียมคอนเซปต์และสคริปต์</p>
+          <div class="creation-options">
+            <button class="creation-option selected" data-mode="text"><span class="option-icon">✧</span><span><strong>Text to Video</strong><small>เริ่มจากไอเดียหรือข้อความ</small></span><span class="option-arrow">↗</span></button>
+            <button class="creation-option" data-mode="image"><span class="option-icon image-icon">▧</span><span><strong>Image to Video</strong><small>ใช้ภาพแบรนด์เป็นจุดเริ่มต้น</small></span><span class="option-arrow">↗</span></button>
+          </div>
+          <label class="field-label" for="video-idea">ไอเดียของคุณ</label>
+          <textarea id="video-idea" rows="3" placeholder="เช่น สร้างวิดีโอโปรโมต Zectaysmile AI ที่เชื่อมโลก AI Agent, Web3 และ NFT..."></textarea>
+          <div class="form-row">
+            <label class="field-wrap">รูปแบบวิดีโอ<select id="ratio"><option value="9:16">แนวตั้ง · 9:16</option><option value="16:9">แนวนอน · 16:9</option><option value="1:1">สี่เหลี่ยม · 1:1</option></select></label>
+            <label class="field-wrap">ความยาว<select id="duration"><option>30 วินาที</option><option>15 วินาที</option><option>60 วินาที</option></select></label>
+            <label class="field-wrap">ภาษา<select id="language"><option>ภาษาไทย</option><option>English</option><option>ไทย + English</option></select></label>
+          </div>
+          <div class="create-footer"><span class="safe-note"><span>●</span> สร้างได้เฉพาะ Preview ในเวอร์ชันนี้</span><button class="primary-button" id="generate-preview">สร้าง Preview <span>→</span></button></div>
+          <p class="inline-feedback" id="feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="panel-heading"><div><p class="eyebrow">LIVE CANVAS</p><h2>ตัวอย่างผลงาน</h2></div><span class="canvas-tag">DEMO</span></div>
+          <div class="video-stage">
+            <div class="stage-grid"></div><div class="stage-glow"></div>
+            <div class="stage-brand"><span class="stage-logo">Z</span><span>ZECTAYSMILE<small>AI ECOSYSTEM</small></span></div>
+            <div class="stage-copy"><small>THE FUTURE IS</small><strong>INTELLIGENT<span>.</span></strong><p>AI · WEB3 · BLOCKCHAIN</p></div>
+            <div class="stage-play">▶</div>
+            <div class="stage-bottom"><span>00:00 / 00:30</span><span>9:16</span></div>
+          </div>
+          <div class="preview-caption"><span class="caption-dot"></span><span>ตัวอย่างภาพจำลอง ไม่ใช่วิดีโอที่เรนเดอร์จริง</span></div>
+        </div>
+      </section>
+
+      <section class="panel projects-panel" id="projects">
+        <div class="panel-heading project-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>โปรเจกต์ล่าสุด</h2></div><a href="#projects" class="text-link">ดูทั้งหมด ↗</a></div>
+        <div class="project-list">
+          <article class="project-row"><div class="project-thumb thumb-one"><span>Z</span></div><div class="project-info"><strong>Zectaysmile AI — Brand Film</strong><small>อัปเดตล่าสุด · วันนี้</small></div><span class="status draft">ฉบับร่าง</span><span class="project-duration">00:30</span><button class="more-button" aria-label="ตัวเลือก">•••</button></article>
+          <article class="project-row"><div class="project-thumb thumb-two"><span>◈</span></div><div class="project-info"><strong>Web3 Ecosystem Explainer</strong><small>อัปเดตล่าสุด · เมื่อวาน</small></div><span class="status review">รอตรวจสอบ</span><span class="project-duration">00:45</span><button class="more-button" aria-label="ตัวเลือก">•••</button></article>
+          <article class="project-row"><div class="project-thumb thumb-three"><span>✧</span></div><div class="project-info"><strong>NFT Collection Teaser</strong><small>อัปเดตล่าสุด · 18 ธ.ค. 2026</small></div><span class="status draft">ฉบับร่าง</span><span class="project-duration">00:15</span><button class="more-button" aria-label="ตัวเลือก">•••</button></article>
+        </div>
+      </section>
+
+      <section class="approval-banner" id="approvals">
+        <div class="approval-symbol">✓</div><div><strong>Approval Gate เปิดใช้งาน</strong><p>การใช้เครดิตจริงและการเผยแพร่จะถูกระงับไว้ จนกว่าจะได้รับอนุมัติจากคุณ</p></div><span class="gate-label">คุณเป็นผู้ควบคุม</span>
+      </section>
+      <footer class="footer"><span>© 2026 Zectaysmile AI Studio</span><span>Built for creators in Web3 <b>✦</b></span></footer>
+    </main>
+  </div>
+</body>
+</html>
