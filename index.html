@@ -105,6 +105,49 @@
         </div>
       </section>
 
+      <section class="panel editor-panel" id="preview-editor">
+        <div class="panel-heading editor-heading">
+          <div><p class="eyebrow">STORYBOARD WORKSPACE</p><h2>Preview Editor · Brand Film 30 วินาที</h2><p class="muted">เลือกฉากเพื่อแก้ไขข้อความและตรวจสอบภาพตัวอย่าง โดยยังไม่สร้างไฟล์วิดีโอจริง</p></div>
+          <span class="canvas-tag">EDIT MODE</span>
+        </div>
+        <div class="editor-layout">
+          <div class="storyboard-column">
+            <div class="storyboard-toolbar"><strong>Storyboard <span id="scene-count">5 ฉาก</span></strong><span>รวม 00:30</span></div>
+            <div class="scene-list" id="scene-list" aria-label="เลือกฉากใน Storyboard">
+              <button class="scene-card active" data-scene="0"><span class="scene-number">01</span><span class="scene-thumb scene-a">Z</span><span class="scene-meta"><strong>เปิดตัวแบรนด์</strong><small>00:00 – 00:05</small></span><span class="scene-chevron">›</span></button>
+              <button class="scene-card" data-scene="1"><span class="scene-number">02</span><span class="scene-thumb scene-b">✧</span><span class="scene-meta"><strong>AI Agent</strong><small>00:05 – 00:12</small></span><span class="scene-chevron">›</span></button>
+              <button class="scene-card" data-scene="2"><span class="scene-number">03</span><span class="scene-thumb scene-c">◈</span><span class="scene-meta"><strong>Web3 Ecosystem</strong><small>00:12 – 00:20</small></span><span class="scene-chevron">›</span></button>
+              <button class="scene-card" data-scene="3"><span class="scene-number">04</span><span class="scene-thumb scene-d">▦</span><span class="scene-meta"><strong>Automation</strong><small>00:20 – 00:26</small></span><span class="scene-chevron">›</span></button>
+              <button class="scene-card" data-scene="4"><span class="scene-number">05</span><span class="scene-thumb scene-e">→</span><span class="scene-meta"><strong>ปิดท้ายและ CTA</strong><small>00:26 – 00:30</small></span><span class="scene-chevron">›</span></button>
+            </div>
+            <div class="timeline-footer"><span>● 5 ฉากใน Storyboard</span><span>30 วินาที</span></div>
+          </div>
+          <div class="scene-editor">
+            <div class="scene-editor-top"><div><span class="eyebrow">SCENE <span id="active-scene-number">01</span> / 05</span><h3 id="active-scene-name">เปิดตัวแบรนด์</h3></div><span class="status draft">แก้ไขได้</span></div>
+            <label class="field-label" for="scene-title">หัวข้อบนหน้าจอ</label>
+            <input id="scene-title" class="editor-input" maxlength="70" value="Zectaysmile AI" />
+            <label class="field-label" for="scene-caption">คำบรรยาย / Subtitle</label>
+            <textarea id="scene-caption" rows="2" maxlength="180">เทคโนโลยีอัจฉริยะ เพื่อโลกดิจิทัลยุคใหม่</textarea>
+            <label class="field-label" for="scene-visual">แนวทางภาพ (Visual Direction)</label>
+            <textarea id="scene-visual" rows="2" maxlength="180">โลโก้ Zectaysmile ปรากฏกลางฉาก แสงสีม่วงและน้ำเงิน พร้อมเส้นแสงดิจิทัล</textarea>
+            <div class="editor-controls"><label class="toggle-label"><input id="subtitle-toggle" type="checkbox" checked /> แสดงคำบรรยาย</label><label class="field-wrap duration-field">ความยาวฉาก<select id="scene-duration"><option value="5">5 วินาที</option><option value="4">4 วินาที</option><option value="6">6 วินาที</option><option value="7">7 วินาที</option><option value="8">8 วินาที</option></select></label></div>
+            <p class="inline-feedback" id="editor-feedback" role="status" aria-live="polite">แก้ไขได้ในโหมด Preview เท่านั้น</p>
+          </div>
+          <div class="editor-canvas-column">
+            <div class="canvas-label"><span>LIVE PREVIEW</span><span class="preview-pill"><i></i> LOCAL ONLY</span></div>
+            <div class="editor-canvas" id="editor-canvas">
+              <div class="editor-canvas-grid"></div><div class="editor-canvas-glow"></div>
+              <div class="editor-canvas-brand"><span class="stage-logo">Z</span><span>ZECTAYSMILE<small>AI ECOSYSTEM</small></span></div>
+              <div class="editor-canvas-copy"><small id="canvas-kicker">THE FUTURE STARTS NOW</small><strong id="canvas-title">Zectaysmile AI</strong><p id="canvas-caption">เทคโนโลยีอัจฉริยะ เพื่อโลกดิจิทัลยุคใหม่</p></div>
+              <div class="editor-canvas-footer"><span id="canvas-timestamp">00:00 – 00:05</span><span>PREVIEW</span></div>
+            </div>
+            <div class="canvas-actions"><button class="secondary-button" id="reset-scene">คืนค่าเริ่มต้น</button><button class="secondary-button" id="preview-next">ฉากถัดไป →</button></div>
+            <div class="locked-actions"><button class="locked-button" disabled>เรนเดอร์วิดีโอจริง · ล็อกอยู่</button><button class="locked-button" disabled>เผยแพร่ · ล็อกอยู่</button></div>
+            <p class="lock-note">ต้องได้รับอนุมัติแยกต่างหากก่อนเปิดใช้เครดิตหรือเผยแพร่</p>
+          </div>
+        </div>
+      </section>
+
       <section class="panel projects-panel" id="projects">
         <div class="panel-heading project-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>โปรเจกต์ล่าสุด</h2></div><a href="#projects" class="text-link">ดูทั้งหมด ↗</a></div>
         <div class="project-list">
