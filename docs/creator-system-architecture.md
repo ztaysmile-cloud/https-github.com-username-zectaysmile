@@ -1,7 +1,16 @@
 # Zectaysmile AI — Creator System Foundation
 
 ## Status
-Initial architecture scaffold. This repository did not contain an application implementation when inspected. No framework, runtime, database, authentication provider, or deployment target is assumed.
+The repository now contains an initial Next.js App Router + TypeScript application shell on `feature/creator-system-foundation`. The selected product architecture is one responsive Progressive Web App (PWA) for iPhone, iPad, Android, and desktop browsers. This is a development foundation, not a deployed or production-ready platform.
+
+## Approved platform standard
+- Frontend framework: Next.js App Router with TypeScript.
+- Product delivery: responsive web app + PWA, using one shared codebase.
+- Primary devices: iPhone and iPad (Safari; Add to Home Screen).
+- Also supported: Android (Chrome/PWA installation) and desktop browsers.
+- Design baseline: mobile-first, accessible responsive layouts, touch-friendly controls, and progressive enhancement.
+- Avoid separate native apps unless a demonstrated platform limitation requires one and the owner approves the additional scope.
+- Keep the framework consistent across all modules. A material stack change requires evidence and explicit approval.
 
 ## Product principles
 - Thai is the primary product and operating language; support English where appropriate.
@@ -27,22 +36,22 @@ Initial architecture scaffold. This repository did not contain an application im
 - Data Agent: authorized data/API access; read-only by default.
 - Video Agent: prepare previews and production assets; no paid rendering or publishing without approval.
 
-## Suggested repository layout (framework-neutral)
+## Current repository shape
 ```text
 src/
-  README.md
-  agents/
-    core/
-    research/
-    data/
-    video/
+  app/
+    api/auth/[...nextauth]/route.ts
+    creator/page.tsx
+    login/page.tsx
+    layout.tsx
+    page.tsx
+    manifest.ts
   auth/
-  authorization/
-  approvals/
-  billing/
-  audit/
-  integrations/
-  shared/
+    session.ts
+    types.ts
+  app/globals.css
+auth.ts
+public/icon.svg
 docs/
   creator-system-architecture.md
 ```
@@ -55,10 +64,12 @@ docs/
 - Keep provider credentials in managed environment secrets, never committed files.
 - Use mock adapters for tests so local development does not incur provider charges.
 - Log approval decisions and execution status, while redacting secrets and sensitive wallet material.
+- A successful Google sign-in is not an Owner grant. Owner access requires a verified server-side identity binding and a separately confirmed MFA policy.
+- Treat `AUTH_MFA_POLICY_CONFIRMED` as an operator attestation only; it does not automatically inspect or prove Google MFA state.
 
 ## Implementation sequence
-1. Confirm application framework and existing source location.
-2. Implement authentication and verified creator identity.
+1. Complete and validate the responsive PWA shell and manifest.
+2. Verify Creator Authentication configuration and MFA attestation.
 3. Implement server-side RBAC and tests.
 4. Implement approval records and guarded action execution.
 5. Implement provider-cost estimation and separate billing categories.
@@ -67,4 +78,4 @@ docs/
 8. Review a pull request before merging or deploying.
 
 ## Current limitations
-This scaffold is documentation only. It does not yet implement authentication, RBAC, wallet connectivity, billing, agent runtime, approval enforcement, or deployment. Those require the actual application stack and integration details.
+The app shell and Google sign-in flow are present in source, but runtime behavior has not been verified in this session. Owner binding depends on deployment environment variables. RBAC policy enforcement, approval records/enforcement, persistent storage, agent runtime, wallet connectivity, billing, automated tests, provider integrations, and deployment are not yet verified as implemented. No production deployment or paid provider action is authorized by this scaffold.
