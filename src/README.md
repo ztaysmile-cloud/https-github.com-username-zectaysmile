@@ -1,7 +1,24 @@
 # Application source
 
-This directory is reserved for the Zectaysmile AI application implementation.
+Zectaysmile AI uses one mobile-first Next.js App Router + TypeScript codebase, delivered as a responsive web application and PWA for iPhone, iPad, Android, and desktop browsers.
 
-The repository currently has no confirmed application framework or runtime. Do not add framework-specific code until the existing application source and stack are identified. Planned modules are `agents/`, `auth/`, `authorization/`, `approvals/`, `billing/`, `audit/`, `integrations/`, and `shared/` as described in [`docs/creator-system-architecture.md`](../docs/creator-system-architecture.md).
+## Main areas
+- `app/` — routes, layouts, responsive UI, and PWA manifest.
+- `auth/` — Creator identity and session helpers.
+- `agents/` — planned Core, Research, Data, and Video modules.
+- `authorization/` — planned server-side RBAC and policy enforcement.
+- `approvals/` — planned per-action Approval Gate.
+- `billing/` — planned separation of platform credits and provider costs.
+- `audit/` — planned security and action records.
+- `integrations/` — authorized external data/provider adapters.
+- `shared/` — shared types and utilities.
 
-All consequential actions must be guarded by server-side authorization and an explicit Approval Gate. Use mock adapters for local tests; do not invoke paid providers without approval.
+## Development guardrails
+- Keep the UI responsive and touch-friendly; test iPhone/iPad first, then Android and desktop.
+- Read-only is the default for data and wallet connections.
+- Enforce permissions on the server/API boundary, not only in the UI.
+- Every consequential action requires a fresh, explicit Approval Gate.
+- Use mocks for local development. Do not invoke paid providers without approval.
+- Never commit credentials, API keys, private keys, or seed phrases.
+
+The current source is a foundation only. Planned modules above must not be described as implemented until their code and tests exist.
