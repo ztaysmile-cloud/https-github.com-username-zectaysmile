@@ -13,7 +13,7 @@ export default function HomePage() {
           <span className="brand-mark">Z</span>
           <span>ZECTAYSMILE <b>AI</b></span>
         </a>
-        <span className="environment">CREATOR WORKSPACE · FOUNDATION</span>
+        <a className="environment" href="/login">CREATOR LOGIN ↗</a>
       </header>
 
       <section className="hero">
