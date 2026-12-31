@@ -1,21 +1,31 @@
 import "server-only";
-import type { CreatorPrincipal, SessionProvider } from "./types";
+import { auth } from "../../auth";
+import type { CreatorPrincipal } from "./types";
 
-/** The future identity integration must supply this trusted server-side adapter. */
-let sessionProvider: SessionProvider | undefined;
-
-export function configureSessionProvider(provider: SessionProvider): void {
-  if (process.env.NODE_ENV === "production" && sessionProvider) {
-    throw new Error("Session provider is already configured.");
-  }
-  sessionProvider = provider;
-}
-
+/**
+ * A Google sign-in is not automatically a Creator/Owner grant.
+ * Owner access requires a server-side Google subject binding and an
+ * operator-confirmed MFA policy before this function returns a principal.
+ */
 export async function getCreatorPrincipal(): Promise<CreatorPrincipal | null> {
-  if (!sessionProvider) return null;
-  const principal = await sessionProvider.getPrincipal();
-  if (!principal) return null;
-  if (!principal.identity.subject || !principal.identity.provider) return null;
-  if (!principal.identity.emailVerified || !principal.creatorBindingVerified) return null;
-  return principal;
+  const session = await auth();
+  const user = session?.user;
+
+  if (!user?.googleSub || user.authProvider !== "google") return null;
+  if (process.env.AUTH_MFA_POLICY_CONFIRMED !== "true") return null;
+
+  const ownerGoogleSub = process.env.AUTH_OWNER_GOOGLE_SUB;
+  if (!ownerGoogleSub || user.googleSub !== ownerGoogleSub) return null;
+
+  return {
+    identity: {
+      subject: user.googleSub,
+      email: user.email ?? undefined,
+      emailVerified: true,
+      provider: "google",
+    },
+    creatorId: process.env.AUTH_CREATOR_ID ?? "ZSAI-000001-01",
+    role: "owner",
+    creatorBindingVerified: true,
+  };
 }
