@@ -1,7 +1,11 @@
 import "server-only";
 import { getCreatorPrincipal } from "@/auth/session";
 import type { Capability } from "./permissions";
-import { assertApprovalGateReady, requiresApproval } from "./approval-gate";
+import {
+  consumeApprovalForExecution,
+  isApprovalSensitiveCapability,
+} from "./approval-store";
+import { requiresApproval } from "./approval-gate";
 
 export type AuthorizationResult =
   | {
@@ -25,18 +29,42 @@ export async function authorizeCapability(
   return { allowed: true, principal, approvalRequired: requiresApproval(capability) };
 }
 
+export type ApprovalExecutionProof = {
+  id: string;
+  action: string;
+  payload: Record<string, unknown>;
+};
+
 /**
- * Use this at the execution boundary, not merely when rendering UI.
- * Sensitive actions remain blocked until a durable approval backend exists.
+ * Call immediately before a sensitive server-side action. The approval is
+ * atomically consumed and bound to the exact capability, action and payload.
+ * Calls without a valid proof fail closed.
  */
 export async function authorizeCapabilityExecution(
   capability: Capability,
-): Promise<AuthorizationResult | { allowed: false; reason: "approval_gate_unavailable" }> {
+  approval?: ApprovalExecutionProof,
+): Promise<
+  | AuthorizationResult
+  | { allowed: false; reason: "approval_required" | "approval_gate_unavailable" }
+> {
   const authorization = await authorizeCapability(capability);
   if (!authorization.allowed) return authorization;
+  if (!requiresApproval(capability)) {
+    return { ...authorization, approvalRequired: false };
+  }
+  if (!approval || !isApprovalSensitiveCapability(capability)) {
+    return { allowed: false, reason: "approval_required" };
+  }
 
   try {
-    assertApprovalGateReady(capability);
+    const consumed = await consumeApprovalForExecution({
+      id: approval.id,
+      creatorId: authorization.principal.creatorId,
+      capability,
+      action: approval.action,
+      payload: approval.payload,
+    });
+    if (!consumed) return { allowed: false, reason: "approval_required" };
   } catch {
     return { allowed: false, reason: "approval_gate_unavailable" };
   }
