@@ -5,6 +5,7 @@ declare module "next-auth" {
     user: {
       googleSub?: string;
       authProvider?: "google";
+      emailVerified?: boolean;
     } & DefaultSession["user"];
   }
 }
@@ -13,5 +14,6 @@ declare module "next-auth/jwt" {
   interface JWT {
     googleSub?: string;
     authProvider?: "google";
+    emailVerified?: boolean;
   }
 }
