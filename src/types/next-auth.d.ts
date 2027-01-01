@@ -5,7 +5,7 @@ declare module "next-auth" {
     user: {
       googleSub?: string;
       authProvider?: "google";
-      emailVerified?: boolean;
+      googleEmailVerified?: boolean;
     } & DefaultSession["user"];
   }
 }

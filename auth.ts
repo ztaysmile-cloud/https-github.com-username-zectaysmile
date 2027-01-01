@@ -43,7 +43,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           typeof token.googleSub === "string" ? token.googleSub : undefined;
         session.user.authProvider =
           token.authProvider === "google" ? "google" : undefined;
-        session.user.emailVerified = token.emailVerified === true;
+        session.user.googleEmailVerified = token.emailVerified === true;
       }
       return session;
     },
