@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { getDatabase } from "@/lib/db.server";
 import type { Capability } from "./permissions";
 
@@ -20,7 +20,7 @@ export function isApprovalSensitiveCapability(
 }
 
 function stableJson(value: unknown): string {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
   if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
   const record = value as Record<string, unknown>;
   return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${stableJson(record[key])}`).join(",")}}`;
@@ -37,7 +37,7 @@ export async function createApprovalRequest(input: {
   payload: Record<string, unknown>;
 }) {
   const sql = getDatabase();
-  const id = crypto.randomUUID();
+  const id = randomUUID();
   const payloadHash = hashApprovalPayload(input.payload);
   const [record] = await sql`
     WITH inserted AS (

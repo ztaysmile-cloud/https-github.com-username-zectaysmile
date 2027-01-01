@@ -15,7 +15,7 @@ export async function getCreatorPrincipal(): Promise<CreatorPrincipal | null> {
   if (!isConfiguredOwner({
     provider: user?.authProvider,
     subject: user?.googleSub,
-    emailVerified: session?.googleEmailVerified,
+    emailVerified: user?.googleEmailVerified,
     configuredOwnerSubject: process.env.AUTH_OWNER_GOOGLE_SUB,
     mfaPolicyConfirmed: process.env.AUTH_MFA_POLICY_CONFIRMED === "true",
     creatorId: process.env.AUTH_CREATOR_ID,

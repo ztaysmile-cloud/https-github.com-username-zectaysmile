@@ -38,12 +38,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return token;
     },
     async session({ session, token }) {
-      session.googleEmailVerified = token.emailVerified === true;
       if (session.user) {
         session.user.googleSub =
           typeof token.googleSub === "string" ? token.googleSub : undefined;
         session.user.authProvider =
           token.authProvider === "google" ? "google" : undefined;
+        session.user.googleEmailVerified = token.emailVerified === true;
       }
       return session;
     },
