@@ -13,7 +13,7 @@ export default function HomePage() {
           <span className="brand-mark">Z</span>
           <span>ZECTAYSMILE <b>AI</b></span>
         </a>
-        <a className="environment" href="/login">CREATOR LOGIN ↗</a>
+        <a className="environment" href="/environment">AI ENVIRONMENT ↗</a>
       </header>
 
       <section className="hero">
@@ -23,6 +23,7 @@ export default function HomePage() {
         <div className="hero-tags">
           <span>iPhone & iPad</span><span>Android</span><span>Desktop</span>
         </div>
+        <a className="environment-link" href="/environment">สำรวจ Intelligent Environment <span aria-hidden="true">↗</span></a>
       </section>
 
       <section className="section-heading">
