@@ -30,7 +30,7 @@ export default function EnvironmentPage() {
         <div className="hero-tags"><span>Read-only by default</span><span>Approval required</span><span>Mock-first testing</span></div>
       </section>
 
-      <section className="section-heading"><div><p className="eyebrow">ENVIRONMENT MODULES</p><h2>โมดูลหลัก 6 ส่วน</h2></div><span className="muted">Architecture overview</span></section>
+      <a className="environment-link" href="/control-center">เปิด Agent Operations Control Center <span aria-hidden="true">↗</span></a>\n\n      <section className="section-heading"><div><p className="eyebrow">ENVIRONMENT MODULES</p><h2>โมดูลหลัก 6 ส่วน</h2></div><span className="muted">Architecture overview</span></section>
       <section className="environment-grid">
         {modules.map((item) => <article className="environment-card" key={item.code}>
           <span className="agent-code">{item.code}</span><h3>{item.name}</h3><p>{item.detail}</p><span className="status">{item.state}</span>
