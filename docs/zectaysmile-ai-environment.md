@@ -37,3 +37,10 @@ The Environment page is an architecture overview and preview only. It does not i
 4. Add integration adapters with read-only scopes and secret management.
 5. Add unit, integration, accessibility and security tests.
 6. Review all diffs and test results before any merge or deployment.
+
+## Agent Operations mock foundation
+- Added the `/control-center` route with a mock task list for Core, Research, Data and Video Agents.
+- Added a local orchestration simulation action that updates only in-browser demo state.
+- Added session-only audit event entries for demo interactions; these are not durable server audit records.
+- Added task status summaries and a clear boundary notice: no real agent runtime, external API, database, publishing, payment, credits or blockchain action is invoked.
+- This UI is a prototype only. Production RBAC and Approval Gate enforcement must be implemented and tested server-side before real actions are enabled.
