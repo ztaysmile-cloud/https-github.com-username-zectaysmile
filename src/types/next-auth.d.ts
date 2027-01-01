@@ -2,10 +2,10 @@ import type { DefaultSession } from "next-auth";
 
 declare module "next-auth" {
   interface Session {
+    googleEmailVerified?: boolean;
     user: {
       googleSub?: string;
       authProvider?: "google";
-      googleEmailVerified?: boolean;
     } & DefaultSession["user"];
   }
 }
