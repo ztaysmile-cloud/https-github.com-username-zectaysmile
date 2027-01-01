@@ -1,3 +1,4 @@
+import Link from "next/link";
 const modules = [
   { code: "CORE", name: "AI Core & Orchestration", state: "Foundation planned", detail: "งานประสาน Agents และจัดคิวงาน — ยังไม่เชื่อม runtime" },
   { code: "MEMORY", name: "Shared Knowledge", state: "Notion integration pending", detail: "กำหนดแหล่งความรู้และนโยบายการอ่าน/เขียน" },
@@ -20,7 +21,7 @@ export default function EnvironmentPage() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="/"><span className="brand-mark">Z</span><span>ZECTAYSMILE <b>AI</b></span></a>
+        <Link className="brand" href="/"><span className="brand-mark">Z</span><span>ZECTAYSMILE <b>AI</b></span></Link>
         <a className="environment" href="/creator">CREATOR WORKSPACE ↗</a>
       </header>
       <section className="hero environment-hero">

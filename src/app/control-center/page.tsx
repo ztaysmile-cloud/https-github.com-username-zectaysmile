@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useMemo, useState } from "react";
 
 type TaskStatus = "queued" | "in_progress" | "awaiting_approval" | "completed";
@@ -58,7 +60,7 @@ export default function ControlCenterPage() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="/"><span className="brand-mark">Z</span><span>ZECTAYSMILE <b>AI</b></span></a>
+        <Link className="brand" href="/"><span className="brand-mark">Z</span><span>ZECTAYSMILE <b>AI</b></span></Link>
         <a className="environment" href="/environment">ENVIRONMENT ↗</a>
       </header>
 

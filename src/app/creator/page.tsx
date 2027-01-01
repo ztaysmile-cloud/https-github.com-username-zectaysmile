@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "../../../auth";
 import { getCreatorPrincipal } from "@/auth/session";
@@ -10,7 +11,7 @@ export default async function CreatorPage() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="/"><span className="brand-mark">Z</span><span>ZECTAYSMILE <b>AI</b></span></a>
+        <Link className="brand" href="/"><span className="brand-mark">Z</span><span>ZECTAYSMILE <b>AI</b></span></Link>
         <span className="environment">CREATOR ACCESS</span>
       </header>
       <section className="hero">

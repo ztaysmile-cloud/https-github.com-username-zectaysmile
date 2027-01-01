@@ -1,3 +1,4 @@
+import Link from "next/link";
 const agents = [
   { code: "01", name: "Core Agent", role: "จัดการและประสานงาน Agents", state: "เตรียมระบบ" },
   { code: "02", name: "Research Agent", role: "ค้นคว้าและตรวจสอบข้อมูล", state: "เตรียมระบบ" },
@@ -9,10 +10,10 @@ export default function HomePage() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Zectaysmile AI home">
+        <Link className="brand" href="/" aria-label="Zectaysmile AI home">
           <span className="brand-mark">Z</span>
           <span>ZECTAYSMILE <b>AI</b></span>
-        </a>
+        </Link>
         <a className="environment" href="/environment">AI ENVIRONMENT ↗</a>
       </header>
 

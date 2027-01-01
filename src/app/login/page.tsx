@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { signIn } from "../../../auth";
 
 export default function LoginPage() {
@@ -14,7 +15,7 @@ export default function LoginPage() {
           <button className="google-button" type="submit"><span aria-hidden="true">G</span> ดำเนินการต่อด้วย Google</button>
         </form>
         <p className="login-note">ระบบไม่ขอรหัสผ่าน Google ของคุณ และจะไม่เปิดสิทธิ์เจ้าของจากการเข้าสู่ระบบเพียงอย่างเดียว</p>
-        <a className="back-link" href="/">กลับหน้าหลัก</a>
+        <Link className="back-link" href="/">กลับหน้าหลัก</Link>
       </section>
     </main>
   );
