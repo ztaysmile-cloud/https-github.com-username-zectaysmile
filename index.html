@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#091426" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ZectaySmile AI" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>ZectaySmile AI - Video Studio</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/zectaysmile.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ZectaySmile AI home">
+        <img class="brand-logo" src="/icons/zectaysmile.svg" alt="" />
+        <span class="desktop-brand">ZECTAYSMILE <strong>AI</strong></span>
+        <span class="mobile-brand">
+          ZEC <strong>AI VIDEO</strong>
+          <small>CREATIVE STUDIO · 9:16 / 30 SEC</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button id="themeButton" class="icon-button" type="button" title="สลับธีม">◐</button>
+        <button id="resetButton" class="ghost-button" type="button">เริ่มใหม่</button>
+        <button id="installButton" class="ghost-button install-button" type="button">ติดตั้งแอป</button>
+        <button id="exportButton" class="primary-button" type="button">ส่งออกวิดีโอ</button>
+      </div>
+      <span class="prototype-badge">Prototype · v0.1</span>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel prompt-panel">
+        <section>
+          <label class="field-label" for="ideaInput">ไอเดียวิดีโอ</label>
+          <textarea id="ideaInput" rows="5" placeholder="เช่น รีวิวคาเฟ่ย่านเยาวราช แบบทันสมัย 30 วินาที"></textarea>
+        </section>
+
+        <section class="aspect-section">
+          <span class="field-label">อัตราส่วนภาพ</span>
+          <div class="aspect-options" role="group" aria-label="อัตราส่วนภาพ">
+            <button class="aspect-button active" type="button" data-aspect="portrait" aria-pressed="true">9:16 แนวตั้ง</button>
+            <button class="aspect-button" type="button" data-aspect="landscape" aria-pressed="false">16:9 แนวนอน</button>
+          </div>
+        </section>
+
+        <div class="field-grid">
+          <label>
+            <span class="field-label">สไตล์</span>
+            <select id="styleInput">
+              <option value="Modern">Modern</option>
+              <option value="Cinematic">Cinematic</option>
+              <option value="Minimal">Minimal</option>
+              <option value="Documentary">Documentary</option>
+              <option value="Social Promo">Social Promo</option>
+            </select>
+          </label>
+          <label>
+            <span class="field-label">ความยาว</span>
+            <select id="durationInput">
+              <option value="15">15 วินาที</option>
+              <option value="30" selected>30 วินาที</option>
+              <option value="45">45 วินาที</option>
+              <option value="60">60 วินาที</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="provider-details">
+          <details>
+            <summary>AI Provider</summary>
+            <label>
+              <span class="field-label">Provider</span>
+              <select id="providerInput">
+                <option value="demo">Demo - ฟรี ไม่ต้องใช้ API key</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI / compatible</option>
+                <option value="anthropic">Anthropic / compatible</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">API key</span>
+              <input id="apiKeyInput" type="password" autocomplete="off" placeholder="ใส่เฉพาะเมื่อใช้ provider จริง" />
+            </label>
+            <label id="modelField">
+              <span class="field-label">Model</span>
+              <input id="modelInput" type="text" value="" placeholder="ตาม provider ที่เลือก" />
+            </label>
+            <label id="endpointField">
+              <span class="field-label">Endpoint</span>
+              <input id="endpointInput" type="url" placeholder="OpenAI-compatible / proxy URL" />
+            </label>
+            <p class="security-note">Demo ใช้งานฟรีและไม่ส่งข้อมูลออกนอกเครื่อง การใส่ API key โดยตรงในหน้าเว็บไม่ควรใช้บนเว็บสาธารณะ</p>
+          </details>
+        </div>
+
+        <button id="generateButton" class="primary-button generate-button" type="button">
+          สร้างด้วย AI
+          <span>→</span>
+        </button>
+      </aside>
+
+      <section class="stage-panel">
+        <div class="stage-toolbar">
+          <span id="projectStatus" class="status">Ready</span>
+          <span id="sceneCounter" class="scene-counter">0 scenes</span>
+        </div>
+        <div class="preview-wrap">
+          <canvas id="previewCanvas" width="720" height="1280" aria-label="วิดีโอพรีวิว"></canvas>
+        </div>
+        <div class="player-controls">
+          <button id="playButton" class="play-button" type="button" aria-label="เล่น">▶</button>
+          <input id="timelineInput" type="range" min="0" max="100" value="0" />
+          <span id="timeLabel">00:00 / 00:30</span>
+          <button id="voiceButton" class="ghost-button" type="button">เล่นเสียงบรรยาย</button>
+        </div>
+      </section>
+
+      <aside class="panel timeline-panel">
+        <div class="timeline-heading">
+          <h2>Scenes</h2>
+          <button id="addSceneButton" class="icon-button" type="button" title="เพิ่มฉาก">+</button>
+        </div>
+        <div id="sceneList" class="scene-list"></div>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <dialog id="installHelp" class="install-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="ปิด">×</button>
+      </form>
+      <h2>ติดตั้ง ZectaySmile AI</h2>
+      <p id="installInstructions"></p>
+      <button id="confirmInstallButton" class="primary-button" type="button" hidden>ติดตั้ง</button>
+    </dialog>
+    <nav class="mobile-nav" aria-label="เมนูหลัก">
+      <button id="mobileResetButton" type="button" aria-label="เริ่มใหม่">＋</button>
+      <button id="mobileHomeButton" type="button" aria-label="ไปด้านบน">⌂</button>
+      <button id="mobileScenesButton" type="button" aria-label="ไปฉาก" class="active">▦</button>
+      <button id="mobileInstallButton" type="button" aria-label="ติดตั้งแอป">↓</button>
+    </nav>
+    <script src="app.js"></script>
+  </body>
+</html>
