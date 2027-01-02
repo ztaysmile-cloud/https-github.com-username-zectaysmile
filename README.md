@@ -15,6 +15,8 @@ node server.js
 Open <http://localhost:3000>.
 
 No build step or third-party package is required.
+The public app is published from the `main` branch with GitHub Pages at
+<https://ztaysmile-cloud.github.io/https-github.com-username-zectaysmile/>.
 
 ## Features
 
@@ -31,7 +33,7 @@ No build step or third-party package is required.
 
 ## Install on devices
 
-Deploy over HTTPS, then open the site in a supported browser:
+Open the HTTPS GitHub Pages site above, then install from a supported browser:
 
 - **iPhone/iPad:** open in Safari, tap Share, then **Add to Home Screen**.
 - **Android:** open in Chrome and choose **Install app** from the browser menu.
